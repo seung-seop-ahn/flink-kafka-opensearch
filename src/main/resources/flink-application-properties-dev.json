@@ -1,0 +1,36 @@
+[
+  {
+    "PropertyGroupId": "SourceUsers",
+    "PropertyMap": {
+      "bootstrap.servers": "<broker.urls>",
+      "topic": "cdc.kevin.users",
+      "group.id": "test"
+    }
+  },
+  {
+    "PropertyGroupId": "SourceUserContacts",
+    "PropertyMap": {
+      "bootstrap.servers": "<broker.urls>",
+      "topic": "cdc.kevin.user_contacts",
+      "group.id": "test"
+    }
+  },
+  {
+    "PropertyGroupId": "AuthProperties",
+    "PropertyMap": {
+      "sasl.mechanism": "AWS_MSK_IAM",
+      "sasl.client.callback.handler.class": "software.amazon.msk.auth.iam.IAMClientCallbackHandler",
+      "sasl.jaas.config": "software.amazon.msk.auth.iam.IAMLoginModule required;",
+      "security.protocol": "SASL_SSL"
+    }
+  },
+  {
+    "PropertyGroupId": "OpenSearch",
+    "PropertyMap": {
+      "endpoint": "<opensearch.endpoint>",
+      "index": "users",
+      "user": "<opensearch.username>",
+      "password": "<opensearch.password>"
+    }
+  }
+]
